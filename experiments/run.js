@@ -1,4 +1,2 @@
-const {Engine}=require('../docs/engine');const {corpus,topics}=require('../docs/data');const e=new Engine(corpus);
-const cases=topics.map(([category,words])=>({category,q:words.split(' ').slice(0,3).join(' ')}));
-const rows=[];for(const mode of ['ltc.ntc','nnc.atc','basic'])for(const norm of [true,false]){let p=0,rec=0,ap=0;const start=performance.now();for(const {category,q} of cases){const results=e.search(q,mode,norm).slice(0,10);let hits=0,sum=0;results.forEach((d,i)=>{if(d.category===category){hits++;sum+=hits/(i+1)}});p+=hits/10;rec+=hits/3;ap+=sum/3}rows.push({mode,norm,precision10:p/cases.length,recall10:rec/cases.length,map10:ap/cases.length,elapsedMs:performance.now()-start})}
-console.table(rows);console.log('Sentetik veri; kategori temelli alakalılık. Precision@10 eksik sonuçları sıfır kabul eder.');
+const {Engine}=require('../docs/engine');const {corpus,topics}=require('../docs/data');const {benchmark}=require('../docs/benchmark');const fs=require('node:fs');
+const cases=topics.map(([category,words])=>({category,q:words.split(' ').slice(0,3).join(' ')}));const rows=benchmark(new Engine(corpus),cases);console.table(rows);if(process.argv.includes('--save'))fs.writeFileSync('experiments/results.json',JSON.stringify({documents:corpus.length,queries:cases,results:rows},null,2)+'\n');
