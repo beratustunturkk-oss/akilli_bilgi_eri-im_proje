@@ -1,0 +1,89 @@
+{
+  "documents": 30,
+  "queries": [
+    {
+      "category": "Yapay zekâ",
+      "q": "makine öğrenmesi yapay"
+    },
+    {
+      "category": "Bilgi erişimi",
+      "q": "arama motoru bilgi"
+    },
+    {
+      "category": "Robotik",
+      "q": "robot sensör motor"
+    },
+    {
+      "category": "Veritabanı",
+      "q": "veritabanı sql tablo"
+    },
+    {
+      "category": "Ağlar",
+      "q": "bilgisayar ağları tcp"
+    },
+    {
+      "category": "Siber güvenlik",
+      "q": "siber güvenlik şifreleme"
+    },
+    {
+      "category": "Yazılım",
+      "q": "yazılım mühendisliği test"
+    },
+    {
+      "category": "Veri analizi",
+      "q": "veri analizi istatistik"
+    },
+    {
+      "category": "Mobil programlama",
+      "q": "mobil uygulama arayüz"
+    },
+    {
+      "category": "İşletim sistemleri",
+      "q": "işletim sistemi süreç"
+    }
+  ],
+  "results": [
+    {
+      "mode": "ltc.ntc",
+      "norm": true,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    },
+    {
+      "mode": "ltc.ntc",
+      "norm": false,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    },
+    {
+      "mode": "nnc.atc",
+      "norm": true,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    },
+    {
+      "mode": "nnc.atc",
+      "norm": false,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    },
+    {
+      "mode": "basic",
+      "norm": true,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    },
+    {
+      "mode": "basic",
+      "norm": false,
+      "precision10": 0.29999999999999993,
+      "recall10": 1,
+      "map10": 1
+    }
+  ]
+}

@@ -8,10 +8,23 @@ SMART üç karakteri TF, IDF ve normalizasyonu belirtir. n doğal frekans (IDF k
 ## 4. Mimari
 docs/data.js veri; docs/engine.js seyrek vektör ve sıralama; docs/app.js arayüz; src/vsm.py Python referansı; experiments/run.js değerlendirme. Harici API veya ücretli servis gerekmez.
 ## 5. Deney tasarımı
-On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Sonuçlar ölçülmeden sayısal başarı iddia edilmez. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
+On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Bağımsız JavaScript hesaplamasıyla aynı koleksiyon ve formüller üzerinde elde edilen sonuçlar aşağıdadır. Repository testleri ayrıca çalıştırılmalıdır. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
 ## 6. Ekip katkıları
 Önerilen görevler: (A) veri ve Python vektör modeli, (B) JS sıralama ve SMART, (C) arayüz ve deneyler. Gerçek sorumlular ekip tarafından isimleriyle doldurulmalı, gerçek katkılar commit ve PR kayıtlarıyla belgelenmelidir. Yapay zekâ desteğiyle oluşturulan başlangıç kodu ekip tarafından incelenip doğrulanmalıdır.
 ## 7. Sınırlılıklar ve sonraki çalışma
 Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Gerçek etiketli akademik koleksiyonla doğrulama önerilir.
 ## 8. Kaynak
 Ders proje kataloğu, Proje 3.1, s. 6. Manning, Raghavan ve Schütze, Introduction to Information Retrieval, 2008, bölüm 6.
+
+## 9. Deney sonuçları
+
+| Model | L2 | P@10 | R@10 | MAP@10 |
+|---|---|---:|---:|---:|
+| ltc.ntc | Açık | 0.300 | 1.000 | 1.000 |
+| ltc.ntc | Kapalı | 0.300 | 1.000 | 1.000 |
+| nnc.atc | Açık | 0.300 | 1.000 | 1.000 |
+| nnc.atc | Kapalı | 0.300 | 1.000 | 1.000 |
+| basic | Açık | 0.300 | 1.000 | 1.000 |
+| basic | Kapalı | 0.300 | 1.000 | 1.000 |
+
+Kategori temelli sorgular kolaydır; eşit veya yakın sonuçlar modellerin eşdeğerliğini kanıtlamaz. Deney verisi ve sorgular experiments/results.json dosyasındadır.
