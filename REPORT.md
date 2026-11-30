@@ -28,3 +28,17 @@ Ders proje kataloğu, Proje 3.1, s. 6. Manning, Raghavan ve Schütze, Introducti
 | basic | Kapalı | 0.300 | 1.000 | 1.000 |
 
 Kategori temelli sorgular kolaydır; eşit veya yakın sonuçlar modellerin eşdeğerliğini kanıtlamaz. Deney verisi ve sorgular experiments/results.json dosyasındadır.
+
+## 10. Gerçek akademik benchmark
+Cranfield: 1.400 İngilizce havacılık dokümanı, 225 sorgu, 1.612 pozitif qrel, 7.472 terim. Türkçe demo ayrıdır. İngilizce küçük harf dönüşümü kullanılır. Qrel dosyası ardışık sorgu numaralarıyla eşleştirilir; orijinal XML kimliği saklanır. MAP@10 paydası min(10, ilgili belge sayısı). Deney: `node experiments/cranfield.js`. Kaynak: docs/cranfield/SOURCE.md.
+
+| Model | L2 | P@10 | R@10 | MAP@10 | MRR@10 |
+|---|---|---:|---:|---:|---:|
+| ltc.ntc | Açık | 0.1996 | 0.3376 | 0.2048 | 0.4565 |
+| ltc.ntc | Kapalı | 0.1924 | 0.3400 | 0.1934 | 0.4429 |
+| nnc.atc | Açık | 0.2009 | 0.3362 | 0.2118 | 0.4561 |
+| nnc.atc | Kapalı | 0.1751 | 0.2964 | 0.1793 | 0.4589 |
+| basic | Açık | 0.2249 | 0.3730 | 0.2334 | 0.4882 |
+| basic | Kapalı | 0.1969 | 0.3360 | 0.1971 | 0.4670 |
+
+Basit TF-IDF en yüksek MAP@10 değerini verdi. Üç modelde de normalizasyon MAP@10'u artırdı. Sonuçlar bu koleksiyona özgüdür; kök bulma ve stop-word filtreleme uygulanmadı. Sonuç dosyası bağımsız hesaplama ile üretildi, Node betiği aynı yöntemi tekrarlar.

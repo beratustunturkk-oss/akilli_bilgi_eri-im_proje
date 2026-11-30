@@ -14,3 +14,6 @@ Settings → Pages → Deploy from a branch → main → /docs → Save. Yayın 
 - REPORT.md: teknik rapor ve görev dağılımı taslağı
 ## Dürüstlük
 30 özgün sentetik eğitim metni kullanılır; gerçek makale koleksiyonu değildir. Ekip üyeleri gerçek katkılarını kendi commit'leriyle göstermeli ve rapora kaydetmelidir. Başlangıç kodu AI desteğiyle hazırlanmıştır.
+
+## Gerçek akademik deney
+Arayüzde veri seti seçimi: Türkçe demo veya Cranfield (1.400 belge). `node experiments/cranfield.js` ile 225 sorgunun ölçümünü tekrar edin. `--save` sonuç JSON dosyasını yeniler. Kaynak ve eşleştirme açıklaması: docs/cranfield/SOURCE.md.
